@@ -17,7 +17,7 @@ jobs:
       - name: Pull latest changes from the main branch
         run: git pull origin main
 
-      - uses: nabondance/trailhead-stats@v2.0.0
+      - uses: nabondance/trailhead-stats@v3
         with:
           trailhead-username: 'jross'
           display-type: 'card'
