@@ -1,10 +1,10 @@
 name: Update Trailhead Stats
+
 on:
   schedule:
-    - cron: '0 0 * * *' # Runs Daily
-  push:
-    branches:
-      - main # Runs on push to the main branch
+    - cron: '0 0 * * *' # Runs daily
+  workflow_dispatch: # Lets you run it by hand
+
 jobs:
   update-stats:
     runs-on: ubuntu-latest
@@ -12,17 +12,23 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Pull latest changes from the main branch
-        run: git pull origin main
-
+        uses: actions/checkout@v7
       - uses: nabondance/trailhead-stats@v3
         with:
           trailhead-username: 'jross'
           display-type: 'card'
+          locale: 'en-US'
           dark-style: 'dark'
-          show-stamp: 'hidden'
+          card-background: 'topographic'
+          card-glow: 'visible'
+          card-format: 'svg'
+          show-mvp: 'hidden'
+          show-agentblazer: 'visible'
+          show-badge: 'icon'
+          show-badge-limit: '5'
+          show-superbadge-limit: '10'
           show-event-badge: 'hidden'
-          show-stamp-latest: 'hidden'
           show-event-badge-latest: 'hidden'
+          show-stamp: 'hidden'
+          show-stamp-latest: 'hidden'
+
